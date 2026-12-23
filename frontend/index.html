@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrailleVerse — Bidirectional Braille Translator & Educational Suite</title>
+  <meta name="description" content="State-of-the-art bidirectional Braille translator with Grade 1 & Grade 2 UEB support, virtual Perkins 6-key Brailler, 3D tactile embossing visualizer, interactive learning chart, and speech integration.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/perkins.css">
+  <link rel="stylesheet" href="/static/css/sign.css">
+</head>
+<body class="theme-dark">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Navigation -->
+  <header class="navbar" role="banner">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-dots" aria-hidden="true">
+          <span class="brand-dot dot-active"></span>
+          <span class="brand-dot"></span>
+          <span class="brand-dot dot-active"></span>
+          <span class="brand-dot dot-active"></span>
+          <span class="brand-dot"></span>
+          <span class="brand-dot dot-active"></span>
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">Braille<span>Verse</span></h1>
+          <p class="brand-subtitle">Bidirectional Translator & Educational Suite</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="navigation" aria-label="Main Navigation">
+        <button class="nav-tab active" id="tab-btn-translator" data-tab="translator-view" aria-selected="true" role="tab">
+          <span class="tab-icon">🔤</span>
+          <span class="tab-label">Translator</span>
+        </button>
+        <button class="nav-tab" id="tab-btn-file" data-tab="file-view" aria-selected="false" role="tab">
+          <span class="tab-icon">📁</span>
+          <span class="tab-label">File Translator</span>
+        </button>
+        <button class="nav-tab" id="tab-btn-sign" data-tab="sign-view" aria-selected="false" role="tab">
+          <span class="tab-icon">🤟</span>
+          <span class="tab-label">Sign ⇄ Voice</span>
+        </button>
+        <button class="nav-tab" id="tab-btn-perkins" data-tab="perkins-view" aria-selected="false" role="tab">
+          <span class="tab-icon">⌨️</span>
+          <span class="tab-label">Perkins Brailler</span>
+        </button>
+        <button class="nav-tab" id="tab-btn-chart" data-tab="chart-view" aria-selected="false" role="tab">
+          <span class="tab-icon">📖</span>
+          <span class="tab-label">Braille Chart</span>
+        </button>
+        <button class="nav-tab" id="tab-btn-quiz" data-tab="quiz-view" aria-selected="false" role="tab">
+          <span class="tab-icon">🎯</span>
+          <span class="tab-label">Quiz & Practice</span>
+        </button>
+      </nav>
+
+
+      <!-- Global Accessibility & Theme Controls -->
+      <div class="nav-actions">
+        <button class="action-pill-btn" id="sound-toggle-btn" title="Toggle Tactile Web Audio Tones" aria-pressed="true">
+          <span class="pill-icon" id="sound-icon">🔊</span>
+          <span class="pill-text">Sound</span>
+        </button>
+        <button class="action-pill-btn" id="high-contrast-btn" title="Toggle High Contrast Low-Vision Mode" aria-pressed="false">
+          <span class="pill-icon">👁️</span>
+          <span class="pill-text">High Contrast</span>
+        </button>
+        <button class="action-pill-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <span class="pill-icon" id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Accessibility Audio Announcement Container -->
+  <div id="aria-announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Main Content Views Container -->
+  <main id="main-content" class="main-layout" role="main">
+
+    <!-- ==================== VIEW 1: TRANSLATOR ==================== -->
+    <section id="translator-view" class="view-panel active" role="tabpanel" aria-labelledby="tab-btn-translator">
+      
+      <!-- Controls Bar -->
+      <div class="panel-header-bar">
+        <div class="direction-segmented-control" role="group" aria-label="Translation Direction">
+          <button type="button" class="dir-seg-btn active" id="dir-en-to-br-btn" data-dir="text-to-braille" title="Translate English Text to Braille">
+            <span class="seg-icon">🔤</span> English ➔ Braille
+          </button>
+          <button type="button" class="swap-direction-btn" id="swap-mode-btn" title="Swap Translation Direction (Text ⇄ Braille)" aria-label="Swap translation direction">
+            <span class="swap-arrow">⇄</span>
+          </button>
+          <button type="button" class="dir-seg-btn" id="dir-br-to-en-btn" data-dir="braille-to-text" title="Translate Braille back to English">
+            <span class="seg-icon">⠃⠗⠇</span> Braille ➔ English
+          </button>
+        </div>
+
+        <div class="grade-selector-group" role="radiogroup" aria-label="Braille Grade Selection">
+          <label class="grade-radio-label" title="Uncontracted letter-by-letter, numbers, and basic punctuation">
+            <input type="radio" name="braille-grade" value="1" checked id="grade-1-radio">
+            <span class="grade-radio-custom">Grade 1 (Uncontracted)</span>
+          </label>
+          <label class="grade-radio-label" title="Contracted Unified English Braille with wordsigns, group signs, and shortforms">
+            <input type="radio" name="braille-grade" value="2" id="grade-2-radio">
+            <span class="grade-radio-custom">Grade 2 (Contracted UEB)</span>
+          </label>
+        </div>
+
+        <div class="quick-utilities">
+          <input type="file" id="file-upload-input" accept=".txt,.brf,.md" class="sr-only" aria-label="Upload text or braille file">
+          <button type="button" class="util-btn" id="upload-file-btn" title="Open Document & File Translator">
+            <span class="util-icon">📁</span> Upload File
+          </button>
+          <button type="button" class="util-btn" id="clear-all-btn" title="Clear all text">
+            <span class="util-icon">🧹</span> Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Translation Canvas -->
+      <div class="translation-grid">
+        
+        <!-- Source Input Card -->
+        <div class="card translation-card" id="source-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-chip chip-source" id="source-title-chip">Source</span>
+              <h2 class="card-title" id="source-heading">English Input</h2>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn" id="mic-btn" title="Voice Input (Speech-to-Text)" aria-label="Start voice dictation" aria-pressed="false">
+                <span class="tool-icon">🎙️</span>
+                <span class="tool-tip">Voice Input</span>
+              </button>
+              <button class="tool-btn" id="paste-btn" title="Paste from Clipboard" aria-label="Paste content">
+                <span class="tool-icon">📋</span>
+                <span class="tool-tip">Paste</span>
+              </button>
+              <span class="char-count" id="source-char-count">0 chars</span>
+            </div>
+          </div>
+
+          <!-- Virtual Braille Quick Pad (shown in Braille -> English mode) -->
+          <div class="braille-quickpad hidden" id="braille-quickpad" aria-label="Virtual Braille Cell Touchpad">
+            <div class="quickpad-top-bar">
+              <span class="quickpad-label">Quick Braille Cell Touchpad:</span>
+              <div class="quickpad-dots-cluster">
+                <button type="button" class="qpad-dot-btn" data-qdot="1" id="qpad-dot-1" title="Toggle Dot 1">1</button>
+                <button type="button" class="qpad-dot-btn" data-qdot="2" id="qpad-dot-2" title="Toggle Dot 2">2</button>
+                <button type="button" class="qpad-dot-btn" data-qdot="3" id="qpad-dot-3" title="Toggle Dot 3">3</button>
+                <button type="button" class="qpad-dot-btn" data-qdot="4" id="qpad-dot-4" title="Toggle Dot 4">4</button>
+                <button type="button" class="qpad-dot-btn" data-qdot="5" id="qpad-dot-5" title="Toggle Dot 5">5</button>
+                <button type="button" class="qpad-dot-btn" data-qdot="6" id="qpad-dot-6" title="Toggle Dot 6">6</button>
+              </div>
+              <button type="button" class="qpad-insert-btn" id="qpad-insert-btn" title="Commit and insert active Braille cell">
+                Insert Cell <span id="qpad-active-char">⠀</span>
+              </button>
+              <div class="quickpad-helpers">
+                <button type="button" class="qpad-sym-btn" data-sym="⠠" title="Capital Indicator">⠠ Cap</button>
+                <button type="button" class="qpad-sym-btn" data-sym="⠼" title="Number Sign">⠼ Num</button>
+                <button type="button" class="qpad-sym-btn" data-sym="⠀" title="Braille Space">␣ Space</button>
+                <button type="button" class="qpad-sym-btn" data-sym="⠮" title="'the' wordsign">⠮ the</button>
+                <button type="button" class="qpad-sym-btn" data-sym="⠯" title="'and' wordsign">⠯ and</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Voice Dictation Status Bar (shown while listening) -->
+          <div class="voice-status-bar hidden" id="voice-status-bar" role="status" aria-live="polite">
+            <div class="voice-status-left">
+              <span class="voice-live-dot" aria-hidden="true"></span>
+              <span class="voice-status-text">Listening</span>
+              <span class="voice-interim-preview" id="voice-interim-preview">Speak English clearly...</span>
+            </div>
+            <div class="voice-status-right">
+              <select id="voice-lang-select" class="voice-lang-select" aria-label="Voice dictation language" title="Select dictation accent/language">
+                <option value="en-US">English (US)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-GB">English (UK)</option>
+                <option value="en-AU">English (Australia)</option>
+              </select>
+              <button type="button" class="voice-stop-btn" id="voice-stop-btn" title="Stop voice dictation">Stop</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <textarea 
+              id="source-textarea" 
+              class="translator-textarea" 
+              placeholder="Type English text here to translate into Braille (e.g. 'Hello World 2026')..." 
+              rows="6"
+              spellcheck="false"
+              aria-label="Source text input"
+            ></textarea>
+          </div>
+          <div class="card-footer">
+            <div class="quick-examples" id="quick-examples-container">
+              <span class="examples-tag">Quick Try:</span>
+              <div id="quick-examples-list" class="examples-list-inline">
+                <button type="button" class="example-chip" data-example="Hello, World!">Hello, World!</button>
+                <button type="button" class="example-chip" data-example="The quick brown fox jumps over the lazy dog.">Pangram</button>
+                <button type="button" class="example-chip" data-example="Knowledge is power. Today and tomorrow.">UEB Grade 2</button>
+                <button type="button" class="example-chip" data-example="Year 2026: Braille code 42!">Numbers &amp; Punctuation</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Target Output Card -->
+        <div class="card translation-card" id="target-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-chip chip-target" id="target-title-chip">Output</span>
+              <h2 class="card-title" id="target-heading">Braille Result</h2>
+            </div>
+            <div class="card-tools">
+              <button class="tool-btn" id="speak-output-btn" title="Read Aloud (Text-to-Speech)" aria-label="Read translation aloud">
+                <span class="tool-icon">🔊</span>
+                <span class="tool-tip">Listen</span>
+              </button>
+              <button class="tool-btn" id="copy-output-btn" title="Copy Translation" aria-label="Copy to clipboard">
+                <span class="tool-icon">📑</span>
+                <span class="tool-tip">Copy</span>
+              </button>
+              <div class="dropdown-wrapper">
+                <button class="tool-btn" id="export-dropdown-btn" title="Download Options" aria-label="Export options">
+                  <span class="tool-icon">⬇️</span>
+                  <span class="tool-tip">Export</span>
+                </button>
+                <div class="dropdown-menu" id="export-menu">
+                  <button class="dropdown-item" id="export-txt-btn">Download Text (.txt)</button>
+                  <button class="dropdown-item" id="export-brf-btn">Download Braille (.brf)</button>
+                  <button class="dropdown-item" id="export-svg-btn">Download Tactile Sheet (.svg)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div 
+              id="target-output-display" 
+              class="translator-textarea braille-font" 
+              tabindex="0"
+              role="region" 
+              aria-label="Braille translation output"
+              aria-live="polite"
+            >⠀</div>
+          </div>
+          <div class="card-footer target-stats-footer">
+            <div class="output-stats">
+              <span class="stat-badge"><strong id="stat-cells-count">0</strong> Cells</span>
+              <span class="stat-badge"><strong id="stat-dots-count">0</strong> Raised Dots</span>
+              <span class="stat-badge"><strong id="stat-grade-label">Grade 1</strong></span>
+            </div>
+            <button class="action-btn-small" id="visualize-emboss-btn">
+              <span class="btn-icon">✨</span> Emboss Preview
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tactile Interactive Cell Inspector & Embosser Modal / Drawer -->
+      <section class="card inspector-card" id="cell-inspector-section" aria-label="Interactive Cell Inspector">
+        <div class="card-header inspector-header">
+          <div class="card-title-group">
+            <span class="card-chip chip-info">Inspector</span>
+            <h3 class="card-title">Tactile Braille Cell Breakdown</h3>
+            <p class="section-desc">Click or hover any cell to inspect its 6-dot configuration, Unicode value, and acoustic tone.</p>
+          </div>
+          <div class="inspector-controls">
+            <button class="secondary-btn" id="play-all-cells-btn" title="Play audio sequence of all Braille cells">
+              <span class="btn-icon">▶️</span> Play Acoustic Sequence
+            </button>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="cell-stream-container" id="cell-stream" role="list" aria-label="Braille Cells Stream">
+            <!-- Dynamic cell cards inserted by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Embossing 3D Canvas Sheet Preview Modal -->
+      <div class="modal-overlay hidden" id="emboss-modal" role="dialog" aria-modal="true" aria-labelledby="emboss-modal-title">
+        <div class="modal-container">
+          <div class="modal-header">
+            <h3 id="emboss-modal-title" class="modal-title">Tactile 3D Embossing Simulation</h3>
+            <div class="modal-tools">
+              <select id="paper-texture-select" class="form-select" aria-label="Embossing paper style">
+                <option value="paper-manila">Classic Manila Embossed Paper</option>
+                <option value="paper-dark">Velvet Dark Matte</option>
+                <option value="paper-contrast">High-Contrast Yellow & Slate</option>
+              </select>
+              <button class="primary-btn" id="download-emboss-svg-btn">Save as Embossed SVG</button>
+              <button class="close-modal-btn" id="close-emboss-modal-btn" aria-label="Close modal">✕</button>
+            </div>
+          </div>
+          <div class="modal-body">
+            <div class="emboss-sheet paper-manila" id="emboss-sheet-display">
+              <!-- Rendered 3D embossed tactile dots -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: FILE TRANSLATOR ==================== -->
+    <section id="file-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-file">
+      <div class="file-translator-container">
+        <div class="file-intro">
+          <div class="file-intro-badge">Automated Document Translation</div>
+          <h2 class="file-title">Document &amp; File Translator</h2>
+          <p class="file-subtitle">Upload complete files to translate seamlessly between English text and Braille. Supports auto-detection of Braille Ready Format (.brf) and plain text (.txt, .md).</p>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div class="file-dropzone" id="file-dropzone" tabindex="0" role="button" aria-label="Drop files here or click to browse">
+          <input type="file" id="file-studio-input" accept=".txt,.brf,.md" class="sr-only" aria-label="File upload input">
+          <div class="dropzone-content">
+            <div class="dropzone-icon">📁</div>
+            <h3 class="dropzone-title">Drag &amp; Drop your document here</h3>
+            <p class="dropzone-sub">or <span class="dropzone-link">Browse from your computer</span></p>
+            <div class="dropzone-tags">
+              <span class="file-type-tag">.txt (English or Braille)</span>
+              <span class="file-type-tag">.brf (Braille Ready Format)</span>
+              <span class="file-type-tag">.md (Markdown)</span>
+              <span class="file-type-tag">Max 5 MB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- File Process & Configuration Panel (shown once file is dropped/chosen) -->
+        <div class="card file-meta-card hidden" id="file-meta-card">
+          <div class="file-meta-header">
+            <div class="file-name-group">
+              <span class="file-status-icon" id="file-icon-badge">📄</span>
+              <div>
+                <h3 class="file-display-name" id="file-display-name">document.txt</h3>
+                <div class="file-stats-pills">
+                  <span class="meta-pill" id="file-size-pill">0 KB</span>
+                  <span class="meta-pill" id="file-lines-pill">0 lines</span>
+                  <span class="meta-pill" id="file-chars-pill">0 chars</span>
+                  <span class="meta-pill pill-format" id="file-format-pill">Format: English Text</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="file-config-tools">
+              <!-- Direction Picker -->
+              <div class="file-dir-toggle-group">
+                <button type="button" class="file-dir-btn active" id="file-dir-en-br" data-fdir="text-to-braille">English ➔ Braille</button>
+                <button type="button" class="file-dir-btn" id="file-dir-br-en" data-fdir="braille-to-text">Braille ➔ English</button>
+              </div>
+
+              <!-- Grade Picker -->
+              <div class="file-grade-toggle-group">
+                <button type="button" class="file-grade-btn active" id="file-grade-1-btn" data-fgrade="1">Grade 1</button>
+                <button type="button" class="file-grade-btn" id="file-grade-2-btn" data-fgrade="2">Grade 2 UEB</button>
+              </div>
+
+              <button type="button" class="primary-btn" id="translate-file-btn">
+                <span>⚡</span> Translate File
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Side-by-Side File Previews -->
+          <div class="file-dual-grid">
+            
+            <!-- Original File Panel -->
+            <div class="file-sub-card">
+              <div class="file-sub-header">
+                <span class="card-chip chip-source" id="file-source-chip">Original Content</span>
+                <span class="sub-char-info" id="file-source-count">0 chars</span>
+              </div>
+              <div class="file-preview-body">
+                <pre class="file-preview-text" id="file-source-preview">(No file loaded yet)</pre>
+              </div>
+            </div>
+
+            <!-- Translated File Result Panel -->
+            <div class="file-sub-card">
+              <div class="file-sub-header">
+                <span class="card-chip chip-target" id="file-target-chip">Translated Result</span>
+                <span class="sub-char-info" id="file-target-count">0 chars</span>
+              </div>
+              <div class="file-preview-body">
+                <pre class="file-preview-text braille-font" id="file-target-preview">(Click 'Translate File' to process)</pre>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- File Action Bar -->
+          <div class="file-action-footer">
+            <div class="file-left-actions">
+              <button type="button" class="action-btn-small" id="file-open-editor-btn" title="Open this content in Real-Time Translator">
+                <span>⇄</span> Open in Editor
+              </button>
+              <button type="button" class="action-btn-small" id="file-speak-btn" title="Listen to translation">
+                <span>🔊</span> Read Aloud
+              </button>
+              <button type="button" class="action-btn-small" id="file-copy-btn" title="Copy translated text">
+                <span>📋</span> Copy Output
+              </button>
+            </div>
+            <div class="file-right-actions">
+              <button type="button" class="secondary-btn" id="file-download-svg-btn" title="Download Tactile SVG for Embossing">
+                <span>🖨️</span> Download Embossed SVG
+              </button>
+              <button type="button" class="primary-btn" id="file-download-btn">
+                <span>⬇️</span> Download Translated File
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: VOICE TO SIGN LANGUAGE (ASL) ==================== -->
+    <section id="sign-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-sign">
+      <div class="sign-container">
+        <div class="file-intro">
+          <div class="file-intro-badge">Bidirectional Sign Language Studio</div>
+          <h2 class="file-title">Voice / Video ⇄ ASL Sign Language</h2>
+          <p class="file-subtitle">Translate spoken audio from videos, microphones, or captions into ASL — or reverse it so anyone signing on camera or in a video is converted live into text &amp; spoken voice.</p>
+          <div class="sign-dir-bar" role="group" aria-label="Sign Language Translation Direction">
+            <button type="button" class="sign-dir-btn active" id="sign-dir-a2v-btn">
+              <span>🤟</span> ASL Sign ➔ Voice
+            </button>
+            <button type="button" class="sign-dir-btn" id="sign-dir-v2a-btn">
+              <span>🎙️</span> Voice / Video ➔ ASL
+            </button>
+          </div>
+        </div>
+
+        <div id="sign-dir-voice-to-asl" class="sign-dir-panel hidden">
+        <div class="sign-main-grid">
+          <!-- Left: Voice, Video & Camera Input Card -->
+          <div class="card sign-input-card">
+            <div class="card-header sign-input-header">
+              <div class="card-title-group">
+                <span class="card-chip chip-source">Media Input</span>
+                <h3 class="card-title">Video, Audio &amp; Voice</h3>
+              </div>
+              <div class="card-tools">
+                <button type="button" class="tool-btn" id="sign-from-translator-btn" title="Import English text from Translator" aria-label="Import text from Translator">
+                  <span class="tool-icon">⇄</span>
+                </button>
+                <button type="button" class="tool-btn" id="sign-paste-btn" title="Paste from Clipboard" aria-label="Paste message">
+                  <span class="tool-icon">📋</span>
+                </button>
+                <button type="button" class="tool-btn" id="sign-clear-btn" title="Clear Message" aria-label="Clear message">
+                  <span class="tool-icon">🧹</span>
+                </button>
+                <span class="char-count" id="sign-char-count">0 chars</span>
+              </div>
+            </div>
+
+            <!-- Source Mode Switcher -->
+            <div class="sign-source-tabs" role="tablist" aria-label="Sign language input source">
+              <button type="button" class="sign-source-tab active" id="sign-src-video-btn" data-srcmode="video" role="tab" aria-selected="true">
+                <span>🎬</span> Video / Audio
+              </button>
+              <button type="button" class="sign-source-tab" id="sign-src-camera-btn" data-srcmode="camera" role="tab" aria-selected="false">
+                <span>📹</span> Live Camera
+              </button>
+              <button type="button" class="sign-source-tab" id="sign-src-voice-btn" data-srcmode="voice" role="tab" aria-selected="false">
+                <span>🎙️</span> Voice / Text
+              </button>
+            </div>
+
+            <!-- PANEL A: Video / Audio File Player + Captions + Audio Sync -->
+            <div class="sign-src-panel" id="sign-media-panel" role="tabpanel">
+              <input type="file" id="sign-media-input" accept="video/*,audio/*,.mp4,.webm,.mov,.m4v,.ogg,.mp3,.wav,.m4a" class="sr-only" aria-label="Upload video or audio file">
+              <input type="file" id="sign-caption-input" accept=".vtt,.srt,text/vtt" class="sr-only" aria-label="Upload subtitle caption file">
+
+              <!-- Dropzone (shown when no media loaded) -->
+              <div class="sign-media-dropzone" id="sign-media-dropzone" tabindex="0" role="button" aria-label="Drop video or audio file here or click to browse">
+                <div class="sign-drop-icon" aria-hidden="true">🎬</div>
+                <div class="sign-drop-title">Drop a video or audio file here</div>
+                <div class="sign-drop-sub">or <span class="dropzone-link">browse from your computer</span></div>
+                <div class="sign-drop-tags">
+                  <span class="file-type-tag">.mp4 / .webm / .mov</span>
+                  <span class="file-type-tag">.mp3 / .wav / .m4a</span>
+                  <span class="file-type-tag">Optional .vtt / .srt</span>
+                </div>
+              </div>
+
+              <!-- Active Media Player (hidden until file loaded) -->
+              <div class="sign-media-active hidden" id="sign-media-active">
+                <div class="sign-video-frame" id="sign-video-frame">
+                  <video id="sign-video-player" class="sign-video-el" controls playsinline></video>
+                  <audio id="sign-audio-player" class="sign-audio-el hidden" controls></audio>
+                  <div class="sign-caption-overlay hidden" id="sign-caption-overlay" aria-live="polite"></div>
+                </div>
+
+                <div class="sign-audio-meter-row">
+                  <span class="sign-media-filename" id="sign-media-filename">video.mp4</span>
+                  <div class="sign-level-wrap" title="Live audio level from video/audio">
+                    <span class="sign-level-label">Audio</span>
+                    <div class="sign-level-track">
+                      <div class="sign-level-fill" id="sign-audio-level-fill"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sign-media-actions">
+                  <button type="button" class="sign-listen-video-btn" id="sign-listen-video-btn" aria-pressed="false" title="Play video and listen to its audio live to translate into ASL">
+                    <span>🎧</span> <span id="sign-listen-video-label">Listen to Video Audio → ASL</span>
+                  </button>
+                  <button type="button" class="action-btn-small" id="sign-attach-caption-btn" title="Attach timed .vtt or .srt caption file for exact sync">
+                    <span>💬</span> <span id="sign-caption-btn-label">Attach .vtt/.srt</span>
+                  </button>
+                  <button type="button" class="action-btn-small" id="sign-remove-media-btn" title="Remove loaded video/audio file">
+                    <span>✕</span> Replace
+                  </button>
+                </div>
+
+                <p class="sign-media-note" id="sign-media-note">
+                  Tip: Click <strong>Listen to Video Audio → ASL</strong> while speakers are audible (not muted), or attach a <strong>.vtt/.srt</strong> file for frame-accurate timed ASL sync.
+                </p>
+
+                <!-- Timed Captions List (shown when .vtt/.srt loaded) -->
+                <div class="sign-cues-panel hidden" id="sign-cues-panel">
+                  <div class="sign-cues-header">
+                    <span id="sign-cues-title">Synced Captions</span>
+                    <button type="button" class="sign-clear-cues-btn" id="sign-clear-cues-btn">Remove Captions</button>
+                  </div>
+                  <div class="sign-cues-list" id="sign-cues-list" role="list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL B: Live Camera + Mic -->
+            <div class="sign-src-panel hidden" id="sign-camera-panel" role="tabpanel">
+              <div class="sign-camera-frame">
+                <video id="sign-camera-video" class="sign-video-el sign-mirror" autoplay playsinline muted></video>
+                <div class="sign-camera-placeholder" id="sign-camera-placeholder">
+                  <div class="sign-drop-icon" aria-hidden="true">📹</div>
+                  <div class="sign-drop-title">Live Camera Preview</div>
+                  <div class="sign-drop-sub">Turn on your camera and speak to see real-time ASL signs side-by-side.</div>
+                </div>
+                <div class="sign-caption-overlay hidden" id="sign-camera-caption" aria-live="polite"></div>
+              </div>
+              <div class="sign-camera-actions">
+                <button type="button" class="primary-btn" id="sign-camera-toggle-btn" aria-pressed="false">
+                  <span>📹</span> <span id="sign-camera-toggle-label">Start Camera</span>
+                </button>
+                <button type="button" class="sign-mic-btn" id="sign-camera-mic-btn" aria-pressed="false">
+                  <span>🎙️</span> <span id="sign-camera-mic-label">Start Mic → ASL</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PANEL C: Voice Message / Text Dictation -->
+            <div class="sign-src-panel hidden" id="sign-voice-panel" role="tabpanel">
+              <div class="sign-mic-cta-row">
+                <button type="button" class="sign-mic-btn" id="sign-mic-btn" aria-pressed="false">
+                  <span aria-hidden="true">🎙️</span>
+                  <span id="sign-mic-btn-label">Record Voice Message</span>
+                </button>
+                <span class="sign-mic-hint">Live mic dictation (Chrome / Edge) or type below</span>
+              </div>
+            </div>
+
+            <!-- Shared Live Speech Recognition Status Bar -->
+            <div class="voice-status-bar hidden" id="sign-voice-status" role="status" aria-live="polite">
+              <div class="voice-status-left">
+                <span class="voice-live-dot" aria-hidden="true"></span>
+                <span class="voice-status-text">Listening</span>
+                <span class="voice-interim-preview" id="sign-interim-preview">Speak clearly to translate into ASL...</span>
+              </div>
+              <div class="voice-status-right">
+                <select id="sign-lang-select" class="voice-lang-select" aria-label="Voice language for Sign Language">
+                  <option value="en-US">English (US)</option>
+                  <option value="en-IN">English (India)</option>
+                  <option value="en-GB">English (UK)</option>
+                  <option value="en-AU">English (Australia)</option>
+                </select>
+                <button type="button" class="voice-stop-btn" id="sign-voice-stop-btn">Stop</button>
+              </div>
+            </div>
+
+            <!-- Shared Editable Transcript Box -->
+            <div class="card-body sign-transcript-body">
+              <label for="sign-textarea" class="sign-transcript-label">Live Transcript (editable)</label>
+              <textarea
+                id="sign-textarea"
+                class="translator-textarea sign-textarea-compact"
+                placeholder="Spoken audio from your video, live camera mic, or captions appears here — or type/paste text directly (e.g. 'Hello, how are you?')..."
+                rows="4"
+                aria-label="Transcript for ASL translation"
+              ></textarea>
+            </div>
+
+            <div class="card-footer">
+              <div class="quick-examples">
+                <span class="examples-tag">Quick Try:</span>
+                <div id="sign-quick-examples" class="examples-list-inline"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Animated ASL Sign Stage Card -->
+          <div class="card sign-stage-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-chip chip-target">ASL Output</span>
+                <h3 class="card-title">Live Sign Stage</h3>
+              </div>
+              <div class="sign-mode-toggle" role="group" aria-label="ASL translation mode">
+                <button type="button" class="sign-mode-btn active" id="sign-mode-smart" title="Use common ASL phrase signs with fingerspelling fallback">Smart Signs</button>
+                <button type="button" class="sign-mode-btn" id="sign-mode-spell" title="Fingerspell every letter and digit">Fingerspell</button>
+              </div>
+            </div>
+
+            <div class="sign-stage-body">
+              <div class="sign-stage-visual" id="sign-stage-visual" aria-live="polite">
+                <div class="sign-empty-icon" aria-hidden="true">🤟</div>
+              </div>
+
+              <div class="sign-stage-meta">
+                <div class="sign-stage-label-row">
+                  <div class="sign-stage-label" id="sign-stage-label">Ready to Sign</div>
+                  <span class="sign-type-badge badge-idle" id="sign-stage-type">ASL Translator</span>
+                </div>
+                <div class="sign-stage-context" id="sign-stage-word-context"></div>
+                <p class="sign-stage-desc" id="sign-stage-desc">Click "Record Voice Message", type text, or pick a quick example to see ASL signs.</p>
+              </div>
+
+              <div class="sign-progress-wrap">
+                <div class="sign-progress-track">
+                  <div class="sign-progress-fill" id="sign-progress-fill"></div>
+                </div>
+                <span class="sign-stage-progress" id="sign-stage-progress">0 / 0</span>
+              </div>
+            </div>
+
+            <div class="card-footer sign-controls-footer">
+              <div class="sign-playback-btns">
+                <button type="button" class="action-btn-small" id="sign-prev-btn" title="Previous sign (Left arrow)">⏮ Prev</button>
+                <button type="button" class="primary-btn" id="sign-play-btn" aria-pressed="false" title="Play or pause sequence (Space)"><span>▶</span> Play</button>
+                <button type="button" class="action-btn-small" id="sign-next-btn" title="Next sign (Right arrow)">Next ⏭</button>
+                <button type="button" class="action-btn-small" id="sign-replay-btn" title="Replay from beginning">↺</button>
+                <button type="button" class="action-btn-small" id="sign-loop-btn" aria-pressed="false" title="Toggle loop playback">🔁</button>
+              </div>
+
+              <div class="sign-speed-group" role="group" aria-label="Playback speed">
+                <button type="button" class="sign-speed-btn" data-speed="0.5">0.5×</button>
+                <button type="button" class="sign-speed-btn active" data-speed="1">1×</button>
+                <button type="button" class="sign-speed-btn" data-speed="1.5">1.5×</button>
+                <button type="button" class="sign-speed-btn" data-speed="2">2×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sign Sequence Strip -->
+        <section class="card sign-sequence-card" aria-label="Translated ASL sign sequence">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-chip chip-info">Sequence</span>
+              <h3 class="card-title">ASL Sign Breakdown</h3>
+            </div>
+            <div class="card-tools">
+              <span class="stat-badge"><strong id="sign-stat-total">0</strong> Signs</span>
+              <span class="stat-badge"><strong id="sign-stat-phrases">0</strong> Word Signs</span>
+              <span class="stat-badge"><strong id="sign-stat-spelled">0</strong> Spelled</span>
+              <button type="button" class="action-btn-small" id="sign-copy-gloss-btn" title="Copy ASL gloss sequence">📋 Copy Gloss</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="sign-sequence-stream" id="sign-sequence-stream">
+              <div class="sign-seq-empty">Your ASL sign cards will appear here as you speak or type.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ASL Quick Reference Section -->
+        <section class="card sign-ref-card-wrap" aria-label="ASL Reference Chart">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-chip chip-quiz">Reference</span>
+              <h3 class="card-title">ASL Fingerspelling &amp; Phrase Guide</h3>
+            </div>
+            <div class="category-tabs" role="tablist" aria-label="ASL reference categories">
+              <button type="button" class="cat-tab sign-ref-tab active" data-refcat="letters" role="tab" aria-selected="true">Letters (A–Z)</button>
+              <button type="button" class="cat-tab sign-ref-tab" data-refcat="digits" role="tab" aria-selected="false">Numbers (0–9)</button>
+              <button type="button" class="cat-tab sign-ref-tab" data-refcat="phrases" role="tab" aria-selected="false">Common Phrases</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="sign-ref-grid" id="sign-ref-grid"></div>
+          </div>
+        </section>
+        </div>
+
+        <!-- ==================== REVERSE MODE: ASL SIGN -> VOICE ==================== -->
+        <div id="sign-dir-asl-to-voice" class="sign-dir-panel">
+          <div class="sign-main-grid">
+            <!-- Left: Live Camera / Sign Video AI Hand Tracker -->
+            <div class="card s2v-camera-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-chip chip-source">Sign Input</span>
+                  <h3 class="card-title">Live Camera or Sign Video</h3>
+                </div>
+                <span class="s2v-model-badge badge-idle" id="s2v-model-badge">AI Model: Loads when you start</span>
+              </div>
+
+              <div class="sign-source-tabs" role="tablist" aria-label="Sign recognition source">
+                <button type="button" class="sign-source-tab active" id="s2v-src-camera-btn" role="tab" aria-selected="true">
+                  <span>📹</span> Live Camera
+                </button>
+                <button type="button" class="sign-source-tab" id="s2v-src-video-btn" role="tab" aria-selected="false">
+                  <span>🎬</span> Sign Video File
+                </button>
+                <input type="file" id="s2v-video-input" accept="video/*,.mp4,.webm,.mov,.m4v" class="sr-only" aria-label="Upload sign language video">
+                <button type="button" class="action-btn-small hidden" id="s2v-upload-video-btn">
+                  <span>📁</span> Upload Video
+                </button>
+              </div>
+
+              <div class="s2v-stage-wrap">
+                <video id="s2v-video" class="s2v-video sign-mirror" playsinline muted></video>
+                <canvas id="s2v-canvas" class="s2v-canvas" aria-hidden="true"></canvas>
+                <div class="s2v-overlay-hud" aria-live="polite">
+                  <span class="s2v-overlay-pill" id="s2v-hands-badge">No hands</span>
+                  <span class="s2v-overlay-pill pill-conf hidden" id="s2v-conf-badge">0%</span>
+                </div>
+                <div class="s2v-placeholder" id="s2v-placeholder">
+                  <div class="sign-drop-icon" aria-hidden="true">🤟</div>
+                  <div class="sign-drop-title">AI Sign-to-Words-to-Audio</div>
+                  <div class="sign-drop-sub" id="s2v-placeholder-text">Click "Start AI Sign Camera" to track hand signs live, translate them to words, and speak aloud automatically.</div>
+                </div>
+              </div>
+
+              <div class="s2v-detect-bar">
+                <div class="s2v-detected-visual" id="s2v-detected-visual">
+                  <span class="s2v-hero-emoji" aria-hidden="true">🖐️</span>
+                </div>
+                <div class="s2v-detect-info">
+                  <div class="s2v-detect-top">
+                    <div class="s2v-label-group">
+                      <strong id="s2v-detected-label">Waiting for sign...</strong>
+                      <span class="s2v-source-tag hidden" id="s2v-source-tag">Hand Shape</span>
+                    </div>
+                    <div class="sign-mode-toggle" role="group" aria-label="Sign recognition vocabulary">
+                      <button type="button" class="sign-mode-btn active" id="s2v-mode-words">Words</button>
+                      <button type="button" class="sign-mode-btn" id="s2v-mode-spell">Spell A–Z</button>
+                    </div>
+                  </div>
+                  <div class="s2v-detected-sub" id="s2v-detected-sub">Hold a hand sign steady (or wave for Goodbye) to translate &amp; speak it aloud.</div>
+                  <div class="sign-progress-track">
+                    <div class="sign-progress-fill" id="s2v-hold-fill"></div>
+                  </div>
+                  <div class="s2v-hold-row">
+                    <span class="s2v-hold-label">Hold speed:</span>
+                    <button type="button" class="s2v-hold-btn" data-holdms="500">Fast (0.5s)</button>
+                    <button type="button" class="s2v-hold-btn active" data-holdms="780">Normal (0.8s)</button>
+                    <button type="button" class="s2v-hold-btn" data-holdms="1200">Steady (1.2s)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer s2v-camera-footer">
+                <button type="button" class="sign-listen-video-btn" id="s2v-start-btn" aria-pressed="false">
+                  <span>▶️</span> <span id="s2v-start-label">Start AI Sign Camera</span>
+                </button>
+                <span class="sign-mic-hint">Processed locally in your browser — video is never uploaded.</span>
+              </div>
+            </div>
+
+            <!-- Right: Recognized Words + Live Audio Output -->
+            <div class="card s2v-output-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-chip chip-target">Words &amp; Audio</span>
+                  <h3 class="card-title">Spoken Message</h3>
+                </div>
+                <div class="card-tools">
+                  <button type="button" class="tool-btn" id="s2v-copy-btn" title="Copy recognized text" aria-label="Copy recognized text">
+                    <span class="tool-icon">📋</span>
+                  </button>
+                  <button type="button" class="tool-btn" id="s2v-send-braille-btn" title="Send message to Braille Translator" aria-label="Send to Braille Translator">
+                    <span class="tool-icon">⠃⠗⠇</span>
+                  </button>
+                  <button type="button" class="tool-btn" id="s2v-clear-btn" title="Clear message" aria-label="Clear message">
+                    <span class="tool-icon">🧹</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-body s2v-output-body">
+                <!-- Live Speaking Status Indicator -->
+                <div class="s2v-speaking-indicator hidden" id="s2v-speaking-indicator" role="status" aria-live="polite">
+                  <div class="s2v-eq" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <span id="s2v-speaking-text">Speaking...</span>
+                </div>
+
+                <!-- Detected Word Chips Stream -->
+                <div class="s2v-word-stream" id="s2v-word-stream" aria-label="Detected sign words"></div>
+
+                <textarea
+                  id="s2v-output-textarea"
+                  class="translator-textarea s2v-textarea"
+                  placeholder="Recognized signs from camera, video, or the keypad below appear here as words and are spoken aloud automatically..."
+                  rows="5"
+                  aria-label="Recognized sign language text to speak aloud"
+                ></textarea>
+
+                <div class="s2v-edit-row">
+                  <button type="button" class="action-btn-small" id="s2v-space-btn">␣ Space</button>
+                  <button type="button" class="action-btn-small" id="s2v-period-btn">. Period</button>
+                  <button type="button" class="action-btn-small" id="s2v-backspace-btn">⌫ Delete Word</button>
+                </div>
+
+                <div class="s2v-voice-settings">
+                  <label class="s2v-check-label">
+                    <input type="checkbox" id="s2v-autospeak-toggle" checked>
+                    <span>Auto-speak each confirmed sign</span>
+                  </label>
+                  <label class="s2v-check-label">
+                    <input type="checkbox" id="s2v-autosentence-toggle" checked>
+                    <span>Speak full word / sentence after brief pause</span>
+                  </label>
+
+                  <div class="s2v-setting-row">
+                    <label for="s2v-voice-select" class="sign-transcript-label">Voice</label>
+                    <select id="s2v-voice-select" class="form-select s2v-voice-select" aria-label="Speech voice"></select>
+                  </div>
+
+                  <div class="s2v-setting-row">
+                    <label for="s2v-rate-slider" class="sign-transcript-label">Speed <strong id="s2v-rate-value">0.95×</strong></label>
+                    <input type="range" id="s2v-rate-slider" min="0.6" max="1.6" step="0.05" value="0.95" class="s2v-slider" aria-label="Speech speed">
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer s2v-speak-footer">
+                <button type="button" class="primary-btn s2v-speak-btn" id="s2v-speak-btn" title="Speak entire message (Ctrl+Enter)">
+                  <span>🔊</span> Speak Message Aloud
+                </button>
+                <button type="button" class="secondary-btn" id="s2v-stop-speak-btn">
+                  <span>⏹</span> Stop Voice
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supported Camera Signs Quick Hint -->
+          <div class="card s2v-hint-card">
+            <div class="card-body s2v-hint-body">
+              <div class="s2v-hint-group">
+                <strong>1-Hand Words:</strong>
+                <span>🖐️ <b>Hello</b> (open 5)</span>
+                <span>🤟 <b>I love you</b> (ILY)</span>
+                <span>👍 <b>Yes</b></span>
+                <span>👎 <b>No</b></span>
+                <span>👌 <b>Okay</b> (F)</span>
+                <span>✌️ <b>Peace</b> (V)</span>
+                <span>🤙 <b>Call me</b> (Y)</span>
+                <span>☝️ <b>You</b> (1)</span>
+                <span>👈 <b>Me</b> (I)</span>
+                <span>💧 <b>Water</b> (W)</span>
+                <span>✊ <b>Wait</b> (S)</span>
+              </div>
+              <div class="s2v-hint-group">
+                <strong>2-Hand Words:</strong>
+                <span>🛑 <b>Stop</b> (flat hand on palm)</span>
+                <span>🤝 <b>Help</b> (fist on palm)</span>
+                <span>🤗 <b>Love</b> (fists together)</span>
+                <span>🤌 <b>More</b> (pinched tips meet)</span>
+                <span>📛 <b>Name</b> (two-finger taps)</span>
+                <span>👥 <b>Friend</b> (index tips meet)</span>
+              </div>
+              <div class="s2v-hint-group">
+                <strong>Motion Signs:</strong>
+                <span>👋 <b>Goodbye</b> (wave)</span>
+                <span>🙏 <b>Thank you</b> (sweep forward/down)</span>
+                <span>🤲 <b>Please</b> (open palm circle)</span>
+                <span>✊ <b>Sorry</b> (fist circle)</span>
+                <span>👍 <b>Yes</b> (nod fist)</span>
+                <span>+ Spell mode: <b>A–E, F–H, I–J, K–O, P–Z, 0–9</b></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tap-to-Speak ASL Sign Keypad -->
+          <section class="card sign-ref-card-wrap" aria-label="Interactive ASL Sign-to-Voice Keypad">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-chip chip-info">Quick Keypad</span>
+                <h3 class="card-title">Tap Any Sign to Speak Aloud</h3>
+              </div>
+              <div class="category-tabs" role="tablist" aria-label="Sign keypad categories">
+                <button type="button" class="cat-tab s2v-keypad-tab active" data-kcat="phrases" role="tab" aria-selected="true">Common Phrases</button>
+                <button type="button" class="cat-tab s2v-keypad-tab" data-kcat="letters" role="tab" aria-selected="false">Letters (A–Z)</button>
+                <button type="button" class="cat-tab s2v-keypad-tab" data-kcat="digits" role="tab" aria-selected="false">Numbers (0–9)</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="sign-ref-grid" id="s2v-keypad-grid"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PERKINS BRAILLER ==================== -->
+    <section id="perkins-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-perkins">
+
+      <div class="perkins-container">
+        
+        <div class="perkins-intro">
+          <h2 class="perkins-title">Virtual Perkins Brailler (6-Key Typist)</h2>
+          <p class="perkins-subtitle">Experience authentic Braille typing! Use the on-screen tactile pads or press keys <kbd>F</kbd> <kbd>D</kbd> <kbd>S</kbd> &amp; <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> on your physical keyboard.</p>
+        </div>
+
+        <!-- Current Cell Staging Area -->
+        <div class="perkins-stage">
+          <div class="stage-cell-box">
+            <div class="stage-cell-label">Current Cell in Progress</div>
+            <div class="braille-cell-interactive" id="perkins-interactive-cell" aria-label="Interactive 6-dot cell">
+              <div class="dot-col">
+                <button class="braille-dot-btn" data-dot="1" id="dot-btn-1" aria-label="Dot 1 (F)">
+                  <span class="dot-num">1</span>
+                  <span class="dot-key">F</span>
+                </button>
+                <button class="braille-dot-btn" data-dot="2" id="dot-btn-2" aria-label="Dot 2 (D)">
+                  <span class="dot-num">2</span>
+                  <span class="dot-key">D</span>
+                </button>
+                <button class="braille-dot-btn" data-dot="3" id="dot-btn-3" aria-label="Dot 3 (S)">
+                  <span class="dot-num">3</span>
+                  <span class="dot-key">S</span>
+                </button>
+              </div>
+              <div class="dot-col">
+                <button class="braille-dot-btn" data-dot="4" id="dot-btn-4" aria-label="Dot 4 (J)">
+                  <span class="dot-num">4</span>
+                  <span class="dot-key">J</span>
+                </button>
+                <button class="braille-dot-btn" data-dot="5" id="dot-btn-5" aria-label="Dot 5 (K)">
+                  <span class="dot-num">5</span>
+                  <span class="dot-key">K</span>
+                </button>
+                <button class="braille-dot-btn" data-dot="6" id="dot-btn-6" aria-label="Dot 6 (L)">
+                  <span class="dot-num">6</span>
+                  <span class="dot-key">L</span>
+                </button>
+              </div>
+            </div>
+            <div class="cell-status-strip">
+              <span class="status-cell-char" id="perkins-active-char">⠀</span>
+              <span class="status-cell-info" id="perkins-active-desc">Empty Cell</span>
+            </div>
+          </div>
+
+          <!-- Perkins Keypad Visual Keyboard -->
+          <div class="perkins-hardware-frame">
+            <div class="perkins-keys-row">
+              <!-- Left hand keys (3, 2, 1) -->
+              <div class="key-cluster left-cluster">
+                <button class="perkins-key-lever" data-dot="3" id="lever-3">
+                  <span class="lever-dot">Dot 3</span>
+                  <span class="lever-key">S</span>
+                </button>
+                <button class="perkins-key-lever" data-dot="2" id="lever-2">
+                  <span class="lever-dot">Dot 2</span>
+                  <span class="lever-key">D</span>
+                </button>
+                <button class="perkins-key-lever" data-dot="1" id="lever-1">
+                  <span class="lever-dot">Dot 1</span>
+                  <span class="lever-key">F</span>
+                </button>
+              </div>
+
+              <!-- Center Spacebar -->
+              <div class="center-cluster">
+                <button class="perkins-spacebar" id="perkins-space-btn" title="Commit Space Cell (Spacebar)">
+                  <span class="space-label">SPACE</span>
+                  <span class="space-sub">Spacebar</span>
+                </button>
+              </div>
+
+              <!-- Right hand keys (4, 5, 6) -->
+              <div class="key-cluster right-cluster">
+                <button class="perkins-key-lever" data-dot="4" id="lever-4">
+                  <span class="lever-dot">Dot 4</span>
+                  <span class="lever-key">J</span>
+                </button>
+                <button class="perkins-key-lever" data-dot="5" id="lever-5">
+                  <span class="lever-dot">Dot 5</span>
+                  <span class="lever-key">K</span>
+                </button>
+                <button class="perkins-key-lever" data-dot="6" id="lever-6">
+                  <span class="lever-dot">Dot 6</span>
+                  <span class="lever-key">L</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Operational Keys (Enter / Backspace / Reset) -->
+            <div class="perkins-ops-row">
+              <button class="op-btn op-commit" id="perkins-commit-btn" title="Commit Active Cell (Enter / Return)">
+                <span class="op-icon">↵</span> Commit Cell (Enter)
+              </button>
+              <button class="op-btn op-backspace" id="perkins-backspace-btn" title="Delete Last Cell (Backspace)">
+                <span class="op-icon">⌫</span> Backspace
+              </button>
+              <button class="op-btn op-clear" id="perkins-clear-btn" title="Clear Entire Document">
+                <span class="op-icon">🗑️</span> Clear All
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perkins Output Paper & Real-time Translation -->
+        <div class="perkins-paper-section">
+          <div class="card perkins-sheet-card">
+            <div class="card-header">
+              <h3 class="card-title">Embossed Perkins Output Paper</h3>
+              <div class="paper-actions">
+                <button class="action-btn-small" id="send-to-translator-btn">
+                  <span>⇄</span> Send to Main Translator
+                </button>
+                <button class="action-btn-small" id="perkins-speak-btn">
+                  <span>🔊</span> Speak
+                </button>
+                <button class="action-btn-small" id="perkins-copy-btn">
+                  <span>📋</span> Copy
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="perkins-output-braille braille-font" id="perkins-braille-buffer" tabindex="0" aria-label="Typed Braille Text">
+                <!-- Real-time Braille typed chars -->
+              </div>
+              <div class="perkins-decoded-english" id="perkins-english-buffer">
+                <span class="decoded-label">Decoded English:</span>
+                <span class="decoded-text" id="perkins-english-text">(Start typing to see live translation...)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BRAILLE REFERENCE CHART ==================== -->
+    <section id="chart-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-chart">
+      <div class="chart-container">
+        
+        <div class="chart-header-row">
+          <div class="chart-title-group">
+            <h2 class="chart-title">Interactive Braille Reference Chart</h2>
+            <p class="chart-subtitle">Explore the complete alphabet, numbers, punctuation, and Grade 2 UEB contractions. Click any card to inspect or test.</p>
+          </div>
+          <div class="chart-search-wrapper">
+            <input type="search" id="chart-search-input" class="chart-search-input" placeholder="Search letters, words, or dots (e.g. 'and', '1,2,5')...">
+          </div>
+        </div>
+
+        <!-- Chart Category Tabs -->
+        <div class="category-tabs" role="tablist" aria-label="Chart Categories">
+          <button class="cat-tab active" data-cat="all">All Symbols</button>
+          <button class="cat-tab" data-cat="alphabet">Letters (A-Z)</button>
+          <button class="cat-tab" data-cat="numbers">Numbers (0-9)</button>
+          <button class="cat-tab" data-cat="punctuation">Punctuation</button>
+          <button class="cat-tab" data-cat="strong_words">Strong Wordsigns</button>
+          <button class="cat-tab" data-cat="groups">Group Signs (ch, sh...)</button>
+          <button class="cat-tab" data-cat="shortforms">UEB Shortforms</button>
+        </div>
+
+        <!-- Grid of Symbols -->
+        <div class="chart-cards-grid" id="chart-grid" role="list">
+          <!-- Dynamically populated by chart.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: QUIZ & LEARNING PRACTICE ==================== -->
+    <section id="quiz-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="quiz-container">
+        
+        <div class="quiz-card card">
+          <div class="quiz-header">
+            <div class="quiz-title-group">
+              <span class="card-chip chip-quiz">Learning Studio</span>
+              <h2 class="card-title">Braille Mastery Quiz</h2>
+              <p class="quiz-subtitle">Test your knowledge of Braille cells, dot positions, and contractions.</p>
+            </div>
+            
+            <div class="quiz-score-board">
+              <div class="score-pill">
+                <span class="score-label">Score</span>
+                <span class="score-val" id="quiz-score">0</span>
+              </div>
+              <div class="score-pill">
+                <span class="score-label">Streak</span>
+                <span class="score-val" id="quiz-streak">0 🔥</span>
+              </div>
+              <div class="score-pill">
+                <span class="score-label">Question</span>
+                <span class="score-val" id="quiz-progress">1 / 8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quiz-body-content">
+            <!-- Dynamic Question Container -->
+            <div class="question-stage">
+              <div class="question-prompt" id="quiz-prompt">Loading question...</div>
+              <div class="question-braille-display braille-font" id="quiz-braille-cell">⠿</div>
+              <div class="question-dots-hint" id="quiz-dots-hint">Dots: 1, 2, 3, 4, 5, 6</div>
+            </div>
+
+            <!-- Answer Options List -->
+            <div class="options-grid" id="quiz-options-container" role="radiogroup">
+              <!-- Options populated by quiz.js -->
+            </div>
+
+            <!-- Feedback Alert Box -->
+            <div class="quiz-feedback hidden" id="quiz-feedback-box" role="alert">
+              <div class="feedback-icon" id="feedback-icon">✓</div>
+              <div class="feedback-details">
+                <h4 class="feedback-title" id="feedback-title">Correct!</h4>
+                <p class="feedback-text" id="feedback-text">Explanation...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-footer">
+            <button class="secondary-btn" id="new-quiz-btn">Restart Quiz</button>
+            <button class="primary-btn" id="next-question-btn" disabled>Next Question →</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="/static/js/audio.js"></script>
+  <script src="/static/js/speech.js"></script>
+  <script src="/static/js/translator.js"></script>
+  <script src="/static/js/asl_data.js"></script>
+  <script src="/static/js/asl_svg.js"></script>
+  <script src="/static/js/sign_classifier.js"></script>
+  <script src="/static/js/sign.js"></script>
+  <script src="/static/js/sign_to_voice.js"></script>
+  <script src="/static/js/perkins.js"></script>
+  <script src="/static/js/chart.js"></script>
+  <script src="/static/js/quiz.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

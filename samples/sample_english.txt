@@ -1,0 +1,6 @@
+Welcome to BrailleVerse!
+This document tests the automated document translation engine.
+Braille is a tactile writing system used by people who are visually impaired.
+Knowledge is power.
+Today and tomorrow, we build accessible technology for everyone.
+Year 2026: 100% accessible!

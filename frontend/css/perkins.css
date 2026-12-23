@@ -1,0 +1,401 @@
+/* ===================================================================
+   Perkins Brailler Simulation Stylesheet
+   Mechanical Lever Aesthetics, 6-Dot Cell Staging, & Tactile Embossing
+   =================================================================== */
+
+.perkins-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.perkins-intro {
+  text-align: center;
+}
+
+.perkins-title {
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-highlight);
+  letter-spacing: -0.01em;
+}
+
+.perkins-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin: 0.4rem auto 0;
+}
+
+.perkins-subtitle kbd {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* ==================== Perkins Stage & Hardware Frame ==================== */
+.perkins-stage {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 840px) {
+  .perkins-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Staging Box for current cell */
+.stage-cell-box {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.stage-cell-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* 6-Dot Interactive Cell */
+.braille-cell-interactive {
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+  gap: 14px 22px;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.dot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.braille-dot-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid var(--border-subtle);
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.4) 100%);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.braille-dot-btn:hover {
+  border-color: var(--border-medium);
+  transform: scale(1.05);
+}
+
+.braille-dot-btn.active {
+  background: radial-gradient(circle at 30% 30%, #7dd3fc 0%, #0284c7 60%, #0369a1 100%);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.8), 
+    0 0 18px rgba(56, 189, 248, 0.6),
+    0 4px 8px rgba(0, 0, 0, 0.5);
+  transform: scale(1.08);
+}
+
+.braille-dot-btn .dot-num {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.braille-dot-btn .dot-key {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.8;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.cell-status-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.status-cell-char {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  color: var(--accent-cyan);
+  line-height: 1;
+}
+
+.status-cell-info {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ==================== Perkins Hardware Frame ==================== */
+.perkins-hardware-frame {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.85) 100%);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.perkins-keys-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1rem 0;
+}
+
+.key-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+/* Mechanical Levers */
+.perkins-key-lever {
+  width: 54px;
+  height: 140px;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 60%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px 12px 8px 8px;
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.2), 
+    0 8px 16px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 1rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.08s ease, box-shadow 0.08s ease;
+  user-select: none;
+}
+
+/* Curved Perkins lever fan arc */
+#lever-3, #lever-6 { height: 120px; }
+#lever-2, #lever-5 { height: 135px; }
+#lever-1, #lever-4 { height: 150px; }
+
+.perkins-key-lever:hover {
+  background: linear-gradient(180deg, #475569 0%, #334155 60%, #1e293b 100%);
+}
+
+.perkins-key-lever.pressed,
+.perkins-key-lever:active {
+  transform: translateY(12px);
+  background: linear-gradient(180deg, var(--accent-primary) 0%, #4338ca 100%);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.6), 
+    0 0 16px var(--accent-glow);
+}
+
+.lever-dot {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.lever-key {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+/* Spacebar */
+.center-cluster {
+  display: flex;
+  align-items: flex-end;
+}
+
+.perkins-spacebar {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(180deg, #475569 0%, #334155 70%, #1e293b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 8px 16px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, background 0.08s ease;
+}
+
+.perkins-spacebar:hover {
+  background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+}
+
+.perkins-spacebar.pressed,
+.perkins-spacebar:active {
+  transform: translateY(10px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  background: var(--accent-primary);
+}
+
+.space-label {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.space-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Operations Row */
+.perkins-ops-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.op-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.op-commit {
+  background: var(--accent-emerald);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.op-commit:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.op-backspace {
+  background: var(--accent-amber);
+  color: #ffffff;
+}
+
+.op-backspace:hover {
+  background: #d97706;
+}
+
+.op-clear {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.op-clear:hover {
+  background: rgba(244, 63, 94, 0.2);
+  color: var(--accent-rose);
+  border-color: var(--accent-rose);
+}
+
+/* ==================== Perkins Output Paper ==================== */
+.perkins-paper-section {
+  width: 100%;
+}
+
+.perkins-sheet-card {
+  min-height: 220px;
+}
+
+.paper-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.perkins-output-braille {
+  min-height: 100px;
+  font-size: 2.2rem;
+  color: var(--accent-cyan);
+  padding: 0.5rem;
+  word-break: break-word;
+  white-space: pre-wrap;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.perkins-decoded-english {
+  padding: 0.85rem 0.5rem 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.decoded-label {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.decoded-text {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-highlight);
+}
