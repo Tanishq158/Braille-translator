@@ -4,7 +4,7 @@
 
 ---
 
-## 🌟 Key Features
+## 🌟 Key Features       
 
 ### 1. Bidirectional Real-Time Translation
 - **Text to Braille**: Instantly converts English text (letters, numbers, capitalization, and punctuation) into standard Unicode Braille characters.
